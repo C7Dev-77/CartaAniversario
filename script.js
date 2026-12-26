@@ -98,22 +98,36 @@ function startWebAudioMelody() {
 
 function startMusicOnFirstTouch() {
   if (musicStarted) return;
-  musicStarted = true;
 
   bgAudio.volume = 0.6;
   const playPromise = bgAudio.play();
 
   if (playPromise !== undefined) {
-    playPromise.catch(() => {
-      // Si no existe assets/cancion.mp3 o falla, usar melodía Web Audio
-      useWebAudio = true;
-      startWebAudioMelody();
-    });
+    playPromise
+      .then(() => {
+        musicStarted = true;
+        useWebAudio = false;
+      })
+      .catch((err) => {
+        // Si el navegador móvil bloqueó el autoplay en touchstart, reintentar en el siguiente toque/click
+        if (err && err.name === "NotAllowedError") {
+          return;
+        }
+        // Solo usar Web Audio si el archivo MP3 no existe o falló al cargar
+        musicStarted = true;
+        useWebAudio = true;
+        startWebAudioMelody();
+      });
   } else {
+    musicStarted = true;
     useWebAudio = true;
     startWebAudioMelody();
   }
 }
+
+// Asegurar reproducción en Android Chrome (touchend/click son gestos válidos para audio)
+document.addEventListener("touchend", startMusicOnFirstTouch, { passive: true });
+document.addEventListener("click", startMusicOnFirstTouch, { passive: true });
 
 bgAudio.addEventListener("error", () => {
   useWebAudio = true;
