@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para ti, Nikol ❤</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fondo de corazones sutiles -->
+  <div class="bg-hearts" aria-hidden="true"></div>
+
+  <!-- Canvas para pétalos y confeti -->
+  <canvas id="effects-canvas" aria-hidden="true"></canvas>
+
+  <!-- Botón flotante de música -->
+  <button id="music-btn" class="music-btn" aria-label="Silenciar o activar música" title="Música">
+    <span id="music-icon">🔊</span>
+  </button>
+
+  <!-- Audio real (si existe assets/cancion.mp3) -->
+  <audio id="bg-audio" loop preload="auto">
+    <source src="assets/cancion.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- PANTALLA 1: Huella digital -->
+  <main id="screen-lock" class="screen active">
+    <div class="lock-card">
+      <h1 class="cursive-title">Para ti, Nikol ❤</h1>
+      <p class="subtitle">Toca y mantén presionada la huella</p>
+
+      <div class="scanner-wrapper">
+        <button id="fingerprint-btn" class="fingerprint-btn" aria-label="Mantén presionada la huella digital">
+          <svg class="progress-ring" viewBox="0 0 160 160">
+            <circle class="progress-ring__bg" cx="80" cy="80" r="72" />
+            <circle id="progress-circle" class="progress-ring__fill" cx="80" cy="80" r="72" />
+          </svg>
+
+          <div class="fingerprint-icon-wrap">
+            <!-- Icono SVG de huella digital -->
+            <svg class="fingerprint-svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
+              <path d="M50 15c-19 0-34 15-34 34 0 8 2 16 6 22" />
+              <path d="M50 15c19 0 34 15 34 34 0 6-1 12-3 17" />
+              <path d="M50 25c-13.5 0-24 10.5-24 24 0 10 3 18 8 25" />
+              <path d="M50 25c13.5 0 24 10.5 24 24 0 8-2 15-5 21" />
+              <path d="M50 35c-8 0-14 6-14 14 0 11 4 21 10 29" />
+              <path d="M50 35c8 0 14 6 14 14 0 9-3 18-7 25" />
+              <path d="M50 45c-2.5 0-4.5 2-4.5 4.5 0 10 3 20 8 28" />
+              <path d="M50 45c2.5 0 4.5 2 4.5 4.5 0 8-2 16-5 23" />
+            </svg>
+            <div class="scan-line"></div>
+          </div>
+        </button>
+      </div>
+
+      <p id="scan-status" class="scan-status">Mantén presionado...</p>
+    </div>
+  </main>
+
+  <!-- PANTALLA 2: Celebración, contador y sobre -->
+  <section id="screen-celebration" class="screen">
+    <div class="celebration-content">
+      <div class="header-badge">❤ Nuestro Aniversario ❤</div>
+      <h1 class="cursive-title large">Feliz Aniversario</h1>
+      <p class="names">Cristian Morales &amp; Nikol Hernández</p>
+      <p class="date-label">27 de diciembre</p>
+
+      <div class="counter-box" aria-label="Tiempo juntos desde el 27 de diciembre de 2025">
+        <div class="counter-item">
+          <span id="days" class="counter-num">0</span>
+          <span class="counter-unit">Días</span>
+        </div>
+        <div class="counter-sep">:</div>
+        <div class="counter-item">
+          <span id="hours" class="counter-num">00</span>
+          <span class="counter-unit">Horas</span>
+        </div>
+        <div class="counter-sep">:</div>
+        <div class="counter-item">
+          <span id="minutes" class="counter-num">00</span>
+          <span class="counter-unit">Minutos</span>
+        </div>
+      </div>
+
+      <p class="envelope-hint">Toca el sobre para abrir tu carta</p>
+
+      <button id="envelope-btn" class="envelope" aria-label="Abrir sobre con carta">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-preview"></div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="heart-seal">❤</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- PANTALLA 3: Carta y Polaroid -->
+  <section id="screen-letter" class="screen">
+    <div class="letter-scroll">
+      <article class="letter-card">
+        <div class="letter-ornament">❦</div>
+        <h2 class="cursive-title letter-heading">Mi amor Nikol:</h2>
+        <div class="letter-body">
+          <p>
+            Hoy cumplimos un año de ser novios y quería decirte, de forma sencilla, lo mucho que te quiero.
+          </p>
+          <p>
+            Este año contigo ha sido genial. Me encanta compartir mis días contigo, reírnos y saber que te tengo a mi lado.
+          </p>
+          <p>
+            Gracias por tu cariño y por hacerme tan feliz. Quiero seguir sumando momentos contigo.
+          </p>
+          <p>
+            Te quiero muchísimo.
+          </p>
+        </div>
+        <p class="letter-signature">Siempre tuyo, Cristian ❤</p>
+      </article>
+
+      <figure class="polaroid">
+        <div class="polaroid-img-wrap">
+          <img id="polaroid-photo" src="assets/foto.jpg" alt="Cristian y Nikol" />
+        </div>
+        <figcaption class="polaroid-caption">Cristian &amp; Nikol — 27/12 ❤</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

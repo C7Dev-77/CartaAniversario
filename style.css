@@ -1,0 +1,528 @@
+:root {
+  --cream: #fff8f2;
+  --cream-dark: #f7ebe1;
+  --pink-soft: #fce4ec;
+  --pink: #f4a2b8;
+  --pink-deep: #e87a90;
+  --wine: #722f37;
+  --wine-dark: #4a1525;
+  --text: #3d1c24;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #fffaf6 0%, var(--cream) 55%, var(--cream-dark) 100%);
+  color: var(--text);
+  font-family: "Quicksand", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Canvas de pétalos y confeti */
+#effects-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Fondo de corazones */
+.bg-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.18;
+  background-image:
+    radial-gradient(circle at 15% 20%, var(--pink) 2px, transparent 3px),
+    radial-gradient(circle at 85% 30%, var(--wine) 2px, transparent 3px),
+    radial-gradient(circle at 25% 80%, var(--pink-deep) 2px, transparent 3px),
+    radial-gradient(circle at 75% 75%, var(--pink) 2px, transparent 3px);
+}
+
+/* Botón de música */
+.music-btn {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(114, 47, 55, 0.25);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(6px);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(74, 21, 37, 0.15);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-btn:active {
+  transform: scale(0.92);
+}
+
+/* Pantallas */
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.cursive-title {
+  font-family: "Great Vibes", cursive;
+  color: var(--wine);
+  font-size: 2.8rem;
+  font-weight: 400;
+  line-height: 1.15;
+  text-shadow: 0 2px 8px rgba(114, 47, 55, 0.12);
+}
+
+.cursive-title.large {
+  font-size: 3.3rem;
+}
+
+/* ---------------- PANTALLA 1: HUELLA ---------------- */
+.lock-card {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--wine);
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.scanner-wrapper {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0;
+}
+
+.fingerprint-btn {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: none;
+  background: radial-gradient(circle, var(--white) 0%, var(--pink-soft) 100%);
+  box-shadow:
+    0 10px 28px rgba(114, 47, 55, 0.18),
+    inset 0 0 0 2px rgba(232, 122, 144, 0.35);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fingerprint-btn.scanning {
+  transform: scale(0.96);
+  box-shadow:
+    0 6px 22px rgba(114, 47, 55, 0.28),
+    0 0 24px rgba(232, 122, 144, 0.45);
+}
+
+.progress-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring__bg {
+  fill: none;
+  stroke: rgba(114, 47, 55, 0.12);
+  stroke-width: 6;
+}
+
+.progress-ring__fill {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 452.39;
+  stroke-dashoffset: 452.39;
+  transition: stroke-dashoffset 0.05s linear;
+}
+
+.fingerprint-icon-wrap {
+  position: relative;
+  width: 86px;
+  height: 86px;
+  overflow: hidden;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fingerprint-svg {
+  width: 78px;
+  height: 78px;
+  color: var(--wine);
+  opacity: 0.85;
+  transition: color 0.3s ease;
+}
+
+.fingerprint-btn.scanning .fingerprint-svg {
+  color: var(--wine-dark);
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--pink-deep), var(--wine), var(--pink-deep), transparent);
+  box-shadow: 0 0 10px var(--pink-deep);
+  top: -10%;
+  opacity: 0;
+}
+
+.fingerprint-btn.scanning .scan-line {
+  opacity: 1;
+  animation: scanMove 1.1s ease-in-out infinite;
+}
+
+@keyframes scanMove {
+  0% {
+    top: 5%;
+  }
+  50% {
+    top: 90%;
+  }
+  100% {
+    top: 5%;
+  }
+}
+
+.scan-status {
+  min-height: 28px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--wine-dark);
+  letter-spacing: 0.3px;
+}
+
+/* ---------------- PANTALLA 2: CELEBRACIÓN ---------------- */
+.celebration-content {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-badge {
+  background: var(--pink-soft);
+  color: var(--wine);
+  border: 1px solid rgba(114, 47, 55, 0.2);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.names {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--wine-dark);
+}
+
+.date-label {
+  font-size: 0.92rem;
+  color: var(--wine);
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
+.counter-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1.5px solid rgba(232, 122, 144, 0.45);
+  border-radius: 18px;
+  padding: 12px 18px;
+  box-shadow: 0 8px 22px rgba(114, 47, 55, 0.1);
+  margin: 6px 0 12px;
+}
+
+.counter-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 58px;
+}
+
+.counter-num {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--wine);
+  line-height: 1.1;
+}
+
+.counter-unit {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text);
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+.counter-sep {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--pink-deep);
+  margin-bottom: 12px;
+}
+
+.envelope-hint {
+  font-size: 0.9rem;
+  color: var(--wine);
+  font-weight: 600;
+  margin-top: 4px;
+  animation: pulseHint 2s ease-in-out infinite;
+}
+
+@keyframes pulseHint {
+  0%, 100% {
+    opacity: 0.7;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* Sobre rosa con corazón */
+.envelope {
+  position: relative;
+  width: 210px;
+  height: 138px;
+  margin-top: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #f29bb2;
+  border-radius: 10px;
+  box-shadow: 0 12px 26px rgba(114, 47, 55, 0.22);
+}
+
+.envelope-letter-preview {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 14px;
+  height: 105px;
+  background: var(--cream);
+  border-radius: 6px;
+  transition: transform 0.6s ease;
+  z-index: 1;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #f8b4c6 0%, #ea87a0 100%);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 82px;
+  z-index: 3;
+  background: linear-gradient(180deg, #f49ab2 0%, #e57995 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.6s ease;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+.heart-seal {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(74, 21, 37, 0.35);
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .heart-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+.envelope.open .envelope-letter-preview {
+  transform: translateY(-34px);
+}
+
+/* ---------------- PANTALLA 3: CARTA Y POLAROID ---------------- */
+#screen-letter {
+  justify-content: flex-start;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: 68px;
+  padding-bottom: 40px;
+}
+
+.letter-scroll {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.letter-card {
+  width: 100%;
+  background: var(--white);
+  border-radius: 18px;
+  padding: 26px 22px;
+  border: 1.5px solid rgba(232, 122, 144, 0.35);
+  box-shadow: 0 12px 30px rgba(114, 47, 55, 0.12);
+  position: relative;
+}
+
+.letter-ornament {
+  text-align: center;
+  color: var(--pink-deep);
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.letter-heading {
+  font-size: 2.3rem;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.letter-signature {
+  margin-top: 18px;
+  text-align: right;
+  font-family: "Great Vibes", cursive;
+  font-size: 1.95rem;
+  color: var(--wine);
+}
+
+/* Polaroid */
+.polaroid {
+  background: var(--white);
+  padding: 14px 14px 22px;
+  border-radius: 6px;
+  box-shadow: 0 14px 32px rgba(74, 21, 37, 0.2);
+  transform: rotate(-1.5deg);
+  width: 100%;
+  max-width: 300px;
+  border: 1px solid rgba(114, 47, 55, 0.1);
+}
+
+.polaroid-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--pink-soft);
+  border-radius: 2px;
+}
+
+.polaroid-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-caption {
+  margin-top: 14px;
+  text-align: center;
+  font-family: "Great Vibes", cursive;
+  font-size: 1.65rem;
+  color: var(--wine-dark);
+}
